@@ -1,0 +1,36 @@
+name: Build LionCar IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-ipa.yml"
+      - "project.yml"
+      - "Sources/**"
+      - "Core/**"
+      - "Resources/**"
+      - "Info.plist"
+      - "Package.swift"
+      - "xtool.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    uses: Jeho974/ipa-build-template/.github/workflows/build-unsigned-ipa.yml@decad0706a902e83a9c9a11620d498feca63311e
+    permissions:
+      contents: write
+    with:
+      kind: xcodegen
+      project_dir: .
+      app_name: LionCar
+      configuration: Release
+      runner: macos-26
+      release: true
+      tag_prefix: sidestore
+      bundle_id: com.lioncar.app
+      source_name: LionCar - Mickael
+      icon_url: https://raw.githubusercontent.com/Mickael2512/lionCar-iOS/main/Resources/AppIcon.png
