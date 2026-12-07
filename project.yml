@@ -29,3 +29,5 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGNING_ALLOWED: NO
+
+# CI: changes to this project spec trigger the unsigned IPA workflow.
