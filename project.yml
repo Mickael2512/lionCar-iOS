@@ -31,3 +31,5 @@ targets:
         CODE_SIGNING_ALLOWED: NO
 
 # CI: changes to this project spec trigger the unsigned IPA workflow.
+
+# Retry build after adding CFBundleIdentifier to Info.plist.
